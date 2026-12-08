@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pagamento via QR Code</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilo-responsivo.css') }}">
+</head>
+<body>
+    <header class="header">
+			<div class="wrap">
+				<div >
+					<img src="{{ url_for('static' ,filename='img/logo.png')}}" alt="GTA gomes" class="logo">
+				</div>
+				<!--
+				<h1>GUSTAVO DESIGNER</h1>
+				<h3>Projeto de Site Responsivo</h3>-->
+			</div>
+			<nav class="menu ">
+				<div class="wrap">
+					<ul>
+						<li><a href="#" title="Portifolio de Serviços">Serviços</a></li>
+						<li><a href="#">Meus pedidos</a></li>
+						<li><a href="#" title="Home Page">Seja Parceiro</a></li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+    <div class="pagamento-box">
+        <h1>Finalizar Compra</h1>
+        <p><strong>Total a pagar: R$ {{ "%.2f"|format(total) }}</strong></p>
+
+        <ul>
+            {% for item in itens %}
+                <li>
+                    <img src="{{url_for('static', filename=item.imagem) }}" alt="{{ item.nome }}" width="60">
+                    <span>{{ item.nome }} - R$ {{ "%.2f"|format(item.preco) }}</span>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <p>Escaneie o QR Code abaixo para realizar o pagamento:</p>
+        <img src="{{ url_for('static', filename='img/qrcode-pix.jpeg') }}" alt="QR Code para pagamento" width="220">
+          <p>
+              </br>Após o pagamento envie o comprovante para
+            </br> whatsapp: <a href="https://api.whatsapp.com/send/?phone=5521972588625&text=Meu+comprovante+pix&type=phone_number&app_absent=0">Clique aqui</a>
+          </p>
+
+        <br><br>
+        <a href="{{ url_for('index') }}">Voltar para a loja</a>
+    </div>
+</body>
+</html>

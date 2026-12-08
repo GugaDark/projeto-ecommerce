@@ -1,0 +1,212 @@
+body{
+	background: #eeeeee;
+	margin: 0;
+	padding: 0;
+}
+a{
+	text-decoration: none;
+}
+button{
+	display: block;
+	padding: 15px 8px;
+	font: 12px tahoma;
+	color: green;
+	position: absolute;
+	border: 2px solid green;
+}
+button:hover {
+	color: white;
+	background: green;
+}
+.acoes-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.acoes-carrinho form {
+    position: static;
+    margin: 0;
+}
+
+.acoes-carrinho button {
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.carrinho-resumo{
+	width: 960px;
+	margin: auto;
+}
+.carrinho-resumo h1{
+	margin: 20px 0 20px 0;
+	font: 24px tahoma;
+	color: #37474f;
+}
+.wrap{
+	width: 960px;
+	margin: auto;
+}
+.header{
+	background: #0054a6;
+	width: 100%;
+}
+.header .logo{
+	display: inline-block;
+	margin: 0;
+	padding: 25px 0;
+}
+.header .menu{
+	overflow: hidden; /******* indica pro navegador que há conteúdo*****/
+	background: #37474f;
+}
+.header .menu ul{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.header .menu ul li a{
+	display: block;
+	padding: 30px 0;
+	font: 24px tahoma;
+	color: white;
+}
+.header .menu ul li{
+	float: left;
+	display: inline-block;
+	margin: 0 25px 0 0; /**** margin right > direita****/
+}
+.header .menu ul li a:hover{
+	color: blue;
+}
+.destaque{
+	overflow: hidden;
+	margin: 60px auto;
+}
+.destaque .imagem{
+	float: left;
+	margin: 0 30px 0 0;
+	width: 630px;
+	height: 300px;
+}
+.destaque .descricao{
+	position: relative; /*** sem isso o botao fica fora da caixa****/
+	float: left;
+	width: 260px;
+	height: 260px;
+	padding: 20px; /**** subtrai do tamanho total da caixa****/
+	background: white;
+	font: 14px tahoma;
+	color: #0054a6;
+}
+.destaque .descricao h2{
+	margin: 0 0 20px 0;
+	font-size: 30px;
+}
+h1{
+	font-family: Tahoma;
+	margin: 0 0 20px 0;
+	font-size: 30px;
+	color: #0054a6;
+}
+.destaque .descricao p,.col3{
+	font: 16px arial;
+	color: #666666;
+	text-align: justify;
+}
+.destaque .descricao a{
+	position: absolute;
+	bottom: 20px;
+	right: 20px;
+	display: inline-block;
+	padding: 20px 30px;
+	font: 20px arial;
+	color: #666666;
+	text-transform: uppercase;
+	border: 2px solid #0054a6;
+	line-height: 10px; /***** altura de uma linha pra outra***/
+}
+.destaque .descricao a:hover{
+	color: white;
+	background: #0054a6;
+}
+a:hover{
+	color: white;
+	background: slategray;
+}
+.conteudo{
+	overflow: hidden; /*** usar quando colocar uma div dentro de uma outra***/
+	margin: 60px 0 0 0;
+}
+.col3{
+	margin: 0 30px 0 0;
+	padding: 20px;
+	float: left;
+	width: 260px;
+	height: 360px;
+	background: white;
+}
+.col3 img{
+	margin: -20px 0 0 -20px;
+	width: 300px;
+	max-height: 200px;
+}
+.col3 h2{
+	margin: 20px 0 20px 0;
+	font: 24px tahoma;
+	color: #37474f;
+
+}
+.row{
+	margin: 0 -30px 0 0;/*** Row(linha) gambiarra para colocar a caixa ao lado***/
+}
+footer{
+	overflow: hidden;
+	margin: 60px 0 0 0;
+	padding: 40px 0;
+	background: #37474f;
+	text-align: center;
+}
+footer p{
+	font: 14px tahoma;
+	color: white;
+}
+	/**********************************************Responsivo****/
+@media screen and (max-width: 960px){
+	.wrap{
+		width: 100%;
+	}
+	.header .logo{
+		display: block;
+		margin: auto;
+	}
+	.header .menu ul li{
+		display: block;
+		width: 25%;
+		margin: 0;
+		text-align: center;
+	}
+	.header .menu ul li a{/**********************menu*****/
+		display: block;
+		padding: 30px 0;
+		font: 18px;
+	}
+}
+.logo{
+	max-width: 300px;
+}
+footer .logo{
+	max-width: 150px;
+}
+.pagamento-box{
+    max-width: 980px; /* ou a largura fixa/máxima do seu layout */
+    margin: 0 auto;    /* isso centraliza o bloco na tela */
+    padding: 0 15px;
+	font-family: tahoma;
+	font-size: 20px;
+}

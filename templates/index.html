@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+	<meta charset="utf-8">
+	<head>
+		<title>Gustavo Desiner</title>
+		<link rel="stylesheet" type="text/css" href="{{url_for('static',filename='estilo-responsivo.css')}}">
+	</head>
+	<body>
+		<header class="header">
+			<div class="wrap">
+				<div >
+					<img src="{{ url_for('static' ,filename='img/logo.png')}}" alt="GTA gomes" class="logo">
+				</div>
+				<!--
+				<h1>GUSTAVO DESIGNER</h1>
+				<h3>Projeto de Site Responsivo</h3>-->
+			</div>
+			<nav class="menu ">
+				<div class="wrap">
+					<ul>
+						<li><a href="#" title="Portifolio de Serviços">Serviços</a></li>
+						<li><a href="#">Meus pedidos</a></li>
+						<li><a href="#" title="Home Page">Seja Parceiro</a></li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+		<section class="destaque">
+			<div class="wrap">
+				<div >
+					<img src="{{ url_for('static' ,filename='img/wallpaper.jpg')}}" alt="slide" class="imagem">
+				</div>
+				<div class="descricao">
+					<h2>Ultimos Projetos</h2>
+					<p>
+						Aqui mostrarei meus ultimos trabalhos serviços e projetos, durante essa longa caminhada que ainda tenho como profissional. Tenho certeza de que quando tiver alcançado um reconhecimento, verei, bem aqui, toda a minha trajetória.
+					</p>
+					<a href="#" title="Ver mais">Ver mais</a>
+				</div>
+			</div>
+		</section>
+		<section class="conteudo"><!----------------- parte que estou trabalhando---------------->
+			<div class="wrap">
+				<h1>
+					Confira Nossos Produtos
+				</h1>
+				<div class="row">
+					{% for produto in produtos %}
+					<div class="col3">
+						<img src="{{ url_for('static' ,filename=produto.imagem)}}" alt="comunicacao">
+						<h2>{{ produto.nome }}</h2>
+						<p>R$ {{ "%.2f"|format(produto.preco) }}</p>
+						<!--<p>é uma forma de see relacionar com clientes, amigos, familiares ou ate pessoas desconhecidas para que sejam incluidos no ambiente da empresa e no sentido emocinal se sintam parte do grupo</p>-->
+						<form action="{{url_for('adicionar_ao_carrinho', produto_id=produto.id)}}" method="POST">
+							<button type="submit" title="adicionar ao carrinho">Adicionar ao carrinho</button>
+						</form>
+					</div>
+					{% endfor %}
+			</div>
+		</section>
+		<div class="carrinho-resumo">
+    			<h2>Carrinho ({{ carrinho|length }} itens)</h2>
+    			{% if carrinho %}
+				<ul>
+            	{% for item in carrinho %}
+                	<li>{{ item.nome }} - R$ {{ "%.2f"|format(item.preco) }}</li>
+            		{% endfor %}
+        		</ul>
+        		<p><strong>Total: R$ {{ "%.2f"|format(total) }}</strong></p>
+				<div class="acoes-carrinho">
+					<form action="{{ url_for('finalizar_compra') }}" method="POST">
+						<button type="submit">
+							Finalizar Compra
+						</button>
+					</form>
+					<form action="{{ url_for('limpar_carrinho') }}" method="POST">
+						<button type="submit">
+							Limpar carrinho
+						</button>
+					</form>
+				</div>
+    			{% else %}
+        		<p>Seu carrinho está vazio.</p>
+    			{% endif %}
+			</div>
+		<footer class="footer">
+			<div class="wrap">
+				<img src="{{ url_for('static' ,filename='img/logo.png')}}" alt="Gustavo DESIGNER" class="logo">
+				<p>
+					Gustavo Agradece a sua Visita
+				</p>
+			</div>
+		</footer>
+	</body>
+</html>
