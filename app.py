@@ -3,9 +3,7 @@ import os
 from flask import Flask, redirect, render_template, session, url_for
 
 app = Flask(__name__)
-app.secret_key = (
-    "SECRET_KEY", "chave-secreta-do-gustavo_dev"  # Obrigatória para usar session no Flask
-)
+app.secret_key = os.environ.get("SECRET_KEY", "chave-secreta-do-gustavo_dev")  # Obrigatória para usar session no Flask
 
 PRODUTOS = [
     {
